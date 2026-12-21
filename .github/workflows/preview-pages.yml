@@ -1,10 +1,11 @@
-name: Publish isolated math editor preview
+name: Temporary math editor preview
 
+# Preview is intentionally isolated to the mathlive-local-engine test branch.
 on:
   push:
-    branches: [main]
+    branches:
+      - mathlive-local-engine
     paths:
-      - "index.html"
       - "math-editor-fraction-fixed.html"
       - "vendor/mathlive/**"
       - ".github/workflows/preview-pages.yml"
@@ -16,23 +17,35 @@ permissions:
   id-token: write
 
 concurrency:
-  group: math-editor-preview
+  group: math-editor-temporary-preview
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  deploy-preview:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - name: Check out test branch
+        uses: actions/checkout@v4
+
+      - name: Prepare preview-only files
+        run: |
+          mkdir -p public/vendor
+          cp math-editor-fraction-fixed.html public/index.html
+          cp -R vendor/mathlive public/vendor/mathlive
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
         with:
           enablement: true
-      - uses: actions/upload-pages-artifact@v3
+
+      - name: Upload preview
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: .
-      - name: Deploy to GitHub Pages
+          path: public
+
+      - name: Publish temporary preview
         id: deployment
         uses: actions/deploy-pages@v4

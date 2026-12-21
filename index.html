@@ -3,284 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>محرر الرياضيات العربية — إتقان</title>
+<title>محرر المعادلات العربية</title>
 <style>
-:root{font-family:Tahoma,Arial,sans-serif;color:#000;background:#f5f7fb}
-*{box-sizing:border-box}body{margin:0;padding:22px;max-width:1050px;margin-inline:auto}
-h1{font-size:25px;margin:0 0 8px}.intro{color:#000;line-height:1.8;margin:0 0 20px}
-.panel{background:white;border:1px solid #dfe5ee;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #1720330a}
-h2{font-size:18px;margin:0 0 14px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}button[aria-selected="true"]{background:#dbeafe;border-color:#2563eb;color:#000;font-weight:bold}
-button,select{font:inherit;color:#000;border:1px solid #cbd5e1;border-radius:9px;background:#fff;padding:9px 13px;cursor:pointer}
-button:hover{background:#eef4ff;border-color:#7da5e8}button:focus-visible,select:focus-visible{outline:3px solid #b8d1ff}
-.symbol{font-size:20px;min-width:46px}.group{padding:8px 0;border-top:1px solid #edf0f5}.group strong{display:block;font-size:13px;color:#000;margin-bottom:7px}
-.editor{min-height:95px;border:2px solid #b9c9e2;border-radius:12px;padding:16px;font-size:25px;line-height:1.8;background:#fff;color:#000;direction:rtl;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere}
-.editor:empty:before{content:attr(data-placeholder);color:#9aa5b5}
-.editor:focus{outline:3px solid #d9e7ff;border-color:#6997db}
-.math-frac{display:inline-flex;vertical-align:middle;flex-direction:column;align-items:stretch;text-align:center;margin:0 .16em;min-width:1.5em;line-height:1.15}
-.math-frac .num{border-bottom:1.5px solid #000;padding:0 .25em .08em;min-width:1.4em}
-.math-frac .den{padding:.08em .25em 0;min-width:1.4em}
-.math-slot{display:inline-block;min-width:1.1em;min-height:1.15em;border-bottom:1px dotted #777;outline:none;text-align:center}
-.math-root{position:relative;display:inline-block;vertical-align:middle;direction:ltr;line-height:1.35;margin:0 .18em;padding:0;min-width:2.6em;white-space:nowrap;isolation:isolate}
-.math-root .radicand{position:relative;z-index:1;display:inline-block;vertical-align:middle;min-width:2.6em;min-height:1.65em;padding:.34em .82em .05em .22em;text-align:center;line-height:1.2;white-space:nowrap;border:0;outline:none}
-.math-root .radicand:empty::before{content:"□";color:#777}
-.math-root .root-drawing{position:absolute;z-index:2;top:0;left:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.math-root .root-drawing path{fill:none;stroke:#000;stroke-width:4.5;stroke-linecap:square;stroke-linejoin:miter}
-.math-root .root-index{position:absolute;z-index:3;right:.02em;top:-.25em;font-size:.55em;line-height:1;font-weight:bold}
-.math-sup{display:inline-flex;align-items:flex-start;vertical-align:baseline}
-.math-sup .base{display:inline-block}
-.math-sup .power{font-size:.68em;line-height:1;min-width:.8em;border-bottom:1px dotted #777}
-.math-sub{display:inline-flex;align-items:flex-end;vertical-align:baseline}
-.math-sub .base{display:inline-block}
-.math-sub .power{font-size:.68em;line-height:1;min-width:.8em;border-bottom:1px dotted #777}
-.math-abs{display:inline-flex;align-items:center;border-inline:2px solid #000;padding:0 .25em;min-width:1.3em}
-#preview{display:none}
-#saved{width:100%;min-height:75px;border:1px solid #d8e0eb;border-radius:9px;padding:12px;font:18px Tahoma,Arial;color:#000;background:#fff;direction:rtl}
-.status{padding:10px 12px;border-radius:9px;background:#eff6ff;color:#1e40af;font-size:14px;line-height:1.7}
-.hint{font-size:13px;color:#000;line-height:1.8}.actions{display:flex;flex-wrap:wrap;gap:8px}
-@media(max-width:600px){body{padding:12px}.panel{padding:13px}.editor{font-size:22px}}
-/* MathLive: local, real mathematical layout */
-math-field.editor{
- display:block;width:100%;min-height:95px;border:2px solid #b9c9e2;border-radius:12px;
- padding:16px;font-size:25px;line-height:1.8;background:#fff;color:#000;
- direction:rtl;text-align:right;--caret-color:#2563eb;--selection-background-color:#dbeafe;
-}
-math-field.editor:focus-within{outline:3px solid #d9e7ff;border-color:#6997db}
-math-field.editor::part(content){direction:rtl;text-align:right}
-math-field.editor:empty:before{content:none}
-@media(max-width:600px){math-field.editor{font-size:22px}}
-
-
+:root{font-family:Tahoma,Arial,sans-serif;color:#202535;background:#f4f6fa}
+*{box-sizing:border-box}
+body{margin:0;padding:24px}
+main{max-width:900px;margin:auto;background:white;border:1px solid #e2e6ee;border-radius:16px;padding:22px;box-shadow:0 8px 28px #1720330d}
+h1{font-size:25px;margin:0 0 8px}
+p{color:#687184;margin:0 0 20px;line-height:1.7}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+button{font:inherit;border:1px solid #d5dbe6;background:#fff;border-radius:9px;padding:9px 13px;cursor:pointer}
+button:hover{background:#f0f4ff;border-color:#9aadd8}
+button.primary{background:#2457c5;color:white;border-color:#2457c5}
+.editor{min-height:130px;border:1px solid #cbd3e1;border-radius:12px;padding:18px;font-size:25px;line-height:2.1;direction:rtl;outline:none}
+.editor:focus{border-color:#527bd3;box-shadow:0 0 0 3px #2457c51a}
+.editor:empty:before{content:"اكتب المعادلة هنا...";color:#a0a8b7}
+.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.15;margin:0 5px;min-width:30px}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 5px 3px;min-width:100%}
+.frac .den{padding:3px 5px 0}
+.sqrt{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 3px}
+.sqrt .root{font-size:1.5em;line-height:1}
+.sqrt .radicand{border-top:1.5px solid currentColor;padding:0 5px;margin-top:5px}
+sup{font-size:.68em;vertical-align:super}
+.output{margin-top:18px;background:#f7f8fb;border-radius:10px;padding:14px;min-height:50px;overflow:auto}
+.output-label{font-size:13px;color:#667085;margin-bottom:8px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.note{font-size:13px;color:#7b8494;margin-top:12px}
+@media(max-width:600px){body{padding:10px}main{padding:15px}.editor{font-size:22px}}
 </style>
 </head>
 <body>
-<h1>محرر الرياضيات العربية</h1>
-<p class="intro">مكتبة رموز عربية للمعلم، بأسلوب قريب من إدراج المعادلات في Word. اختر الرمز ليظهر مباشرة في مساحة المعادلة؛ لا تحتاج إلى كتابة أو رؤية أي أوامر برمجية.</p>
-
-<section class="panel">
-<h2>1. أدوات إدراج الرموز</h2>
-<div class="toolbar" role="tablist" aria-label="لغة الرموز">
-<button id="arabicTab" aria-selected="true">عربي</button>
-<button id="englishTab" aria-selected="false">English</button>
+<main>
+<h1>محرر المعادلات العربية</h1>
+<p>اكتب المعادلة باستخدام لوحة الرموز، ثم انسخها إلى Word أو إلى أي محرر يدعم اللصق المنسق.</p>
+<div class="toolbar" aria-label="لوحة الرموز">
+<button data-insert="١">١</button><button data-insert="٢">٢</button><button data-insert="٣">٣</button><button data-insert="٤">٤</button><button data-insert="٥">٥</button><button data-insert="٦">٦</button><button data-insert="٧">٧</button><button data-insert="٨">٨</button><button data-insert="٩">٩</button><button data-insert="٠">٠</button>
+<button data-insert=" + ">＋</button><button data-insert=" − ">−</button><button data-insert=" × ">×</button><button data-insert=" ÷ ">÷</button><button data-insert=" = ">＝</button><button data-insert=" ( "> ( </button><button data-insert=" ) ">)</button>
+<button id="fraction">كسر</button><button id="root">جذر</button><button id="power">أس</button>
 </div>
-<div id="arabicTools">
-<div class="group"><strong>الأرقام العربية — اضغط كل رقم على حدة</strong><div class="toolbar">
-<button class="symbol" data-insert="٠">٠</button><button class="symbol" data-insert="١">١</button><button class="symbol" data-insert="٢">٢</button><button class="symbol" data-insert="٣">٣</button><button class="symbol" data-insert="٤">٤</button><button class="symbol" data-insert="٥">٥</button><button class="symbol" data-insert="٦">٦</button><button class="symbol" data-insert="٧">٧</button><button class="symbol" data-insert="٨">٨</button><button class="symbol" data-insert="٩">٩</button>
-</div></div>
-<div class="group"><strong>المتغيرات العربية</strong><div class="toolbar">
-<button class="symbol" data-insert="س">س</button><button class="symbol" data-insert="ص">ص</button><button class="symbol" data-insert="ع">ع</button><button class="symbol" data-insert="ل">ل</button><button class="symbol" data-insert="م">م</button><button class="symbol" data-insert="ن">ن</button>
-</div></div>
-<div class="group"><strong>العمليات والعلاقات</strong><div class="toolbar">
-<button class="symbol" data-insert=" + ">+</button><button class="symbol" data-insert=" − ">−</button><button class="symbol" data-insert=" × ">×</button><button class="symbol" data-insert=" ÷ ">÷</button><button class="symbol" data-insert=" = ">=</button><button class="symbol" data-insert=" ≠ ">≠</button><button class="symbol" data-insert=" &lt; ">&lt;</button><button class="symbol" data-insert=" &gt; ">&gt;</button><button class="symbol" data-insert=" ≤ ">≤</button><button class="symbol" data-insert=" ≥ ">≥</button><button class="symbol" data-insert=" ± ">±</button>
-</div></div>
-
-<div class="group"><strong>النسب والتقريب والعمليات الإضافية</strong><div class="toolbar">
-<button class="symbol" data-insert=" % ">%</button><button class="symbol" data-insert=" ‰ ">‰</button><button class="symbol" data-insert=" ! ">!</button><button class="symbol" data-insert=" ≈ ">≈</button><button class="symbol" data-insert=" ≃ ">≃</button><button class="symbol" data-insert=" ≡ ">≡</button><button class="symbol" data-insert=" ∝ ">∝</button><button class="symbol" data-insert=" ∓ ">∓</button><button class="symbol" data-insert=" · ">·</button><button class="symbol" data-insert=" ⋅ ">⋅</button><button class="symbol" data-insert=" ∠ ">∠</button><button class="symbol" data-insert=" ° ">°</button>
-</div></div>
-<div class="group"><strong>الهندسة والقياس</strong><div class="toolbar">
-<button class="symbol" data-insert=" △ ">△</button><button class="symbol" data-insert=" □ ">□</button><button class="symbol" data-insert=" ◇ ">◇</button><button class="symbol" data-insert=" ⊥ ">⊥</button><button class="symbol" data-insert=" ∥ ">∥</button><button class="symbol" data-insert=" ⟂ ">⟂</button><button class="symbol" data-insert=" ∡ ">∡</button><button class="symbol" data-insert=" ⌒ ">⌒</button><button class="symbol" data-insert=" π ">π</button>
-</div></div>
-<div class="group"><strong>المجموعات والمنطق</strong><div class="toolbar">
-<button class="symbol" data-insert=" ∈ ">∈</button><button class="symbol" data-insert=" ∉ ">∉</button><button class="symbol" data-insert=" ⊂ ">⊂</button><button class="symbol" data-insert=" ⊆ ">⊆</button><button class="symbol" data-insert=" ⊃ ">⊃</button><button class="symbol" data-insert=" ⊇ ">⊇</button><button class="symbol" data-insert=" ∪ ">∪</button><button class="symbol" data-insert=" ∩ ">∩</button><button class="symbol" data-insert=" ∅ ">∅</button><button class="symbol" data-insert=" ∀ ">∀</button><button class="symbol" data-insert=" ∃ ">∃</button><button class="symbol" data-insert=" ∧ ">∧</button><button class="symbol" data-insert=" ∨ ">∨</button><button class="symbol" data-insert=" ¬ ">¬</button><button class="symbol" data-insert=" ⇒ ">⇒</button><button class="symbol" data-insert=" ⇔ ">⇔</button>
-</div></div>
-<div class="group"><strong>التفاضل والتكامل والمتتاليات</strong><div class="toolbar">
-<button class="symbol" data-insert=" ∫ ">∫</button><button class="symbol" data-insert=" ∬ ">∬</button><button class="symbol" data-insert=" ∮ ">∮</button><button class="symbol" data-insert=" ∑ ">∑</button><button class="symbol" data-insert=" ∏ ">∏</button><button class="symbol" data-insert=" ∂ ">∂</button><button class="symbol" data-insert=" ∇ ">∇</button><button class="symbol" data-insert=" Δ ">Δ</button><button class="symbol" data-insert=" → ">→</button><button class="symbol" data-insert=" ← ">←</button><button class="symbol" data-insert=" ↔ ">↔</button><button class="symbol" data-insert=" ⇒ ">⇒</button><button class="symbol" data-insert=" … ">…</button>
-</div></div>
-<div class="group"><strong>الدوال والرموز اليونانية</strong><div class="toolbar">
-<button class="symbol" data-insert=" sin ">sin</button><button class="symbol" data-insert=" cos ">cos</button><button class="symbol" data-insert=" tan ">tan</button><button class="symbol" data-insert=" log ">log</button><button class="symbol" data-insert=" ln ">ln</button><button class="symbol" data-insert=" lim ">lim</button><button class="symbol" data-insert=" α ">α</button><button class="symbol" data-insert=" β ">β</button><button class="symbol" data-insert=" γ ">γ</button><button class="symbol" data-insert=" θ ">θ</button><button class="symbol" data-insert=" λ ">λ</button><button class="symbol" data-insert=" μ ">μ</button><button class="symbol" data-insert=" σ ">σ</button><button class="symbol" data-insert=" ω ">ω</button><button class="symbol" data-insert=" φ ">φ</button><button class="symbol" data-insert=" Ω ">Ω</button>
-</div></div>
-<div class="group"><strong>الكسور والجذور والأسس</strong><div class="toolbar">
-<button data-template="fraction">كسر</button><button data-template="sqrt">جذر تربيعي</button><button data-template="cbrt">جذر تكعيبي</button><button data-template="sup">أس</button><button data-template="sub">مؤشر سفلي</button><button data-template="abs">قيمة مطلقة</button>
-</div></div>
-<div class="group"><strong>رموز أخرى</strong><div class="toolbar">
-<button class="symbol" data-insert=" ∫ ">∫</button><button class="symbol" data-insert=" ∑ ">∑</button><button class="symbol" data-insert=" ∞ ">∞</button><button class="symbol" data-insert=" π ">π</button><button class="symbol" data-insert=" θ ">θ</button><button class="symbol" data-insert=" → ">→</button><button class="symbol" data-insert=" ( ">(</button><button class="symbol" data-insert=" ) ">)</button>
-</div></div>
-</div>
-<div id="englishTools" hidden>
-<div class="group"><strong>English digits — press each digit separately</strong><div class="toolbar">
-<button class="symbol" data-insert="0">0</button><button class="symbol" data-insert="1">1</button><button class="symbol" data-insert="2">2</button><button class="symbol" data-insert="3">3</button><button class="symbol" data-insert="4">4</button><button class="symbol" data-insert="5">5</button><button class="symbol" data-insert="6">6</button><button class="symbol" data-insert="7">7</button><button class="symbol" data-insert="8">8</button><button class="symbol" data-insert="9">9</button>
-</div></div>
-<div class="group"><strong>Variables</strong><div class="toolbar">
-<button class="symbol" data-insert="x">x</button><button class="symbol" data-insert="y">y</button><button class="symbol" data-insert="z">z</button><button class="symbol" data-insert="a">a</button><button class="symbol" data-insert="b">b</button><button class="symbol" data-insert="n">n</button>
-</div></div>
-<div class="group"><strong>Operations and relations</strong><div class="toolbar">
-<button class="symbol" data-insert=" + ">+</button><button class="symbol" data-insert=" − ">−</button><button class="symbol" data-insert=" × ">×</button><button class="symbol" data-insert=" ÷ ">÷</button><button class="symbol" data-insert=" = ">=</button><button class="symbol" data-insert=" ≠ ">≠</button><button class="symbol" data-insert=" &lt; ">&lt;</button><button class="symbol" data-insert=" &gt; ">&gt;</button><button class="symbol" data-insert=" ≤ ">≤</button><button class="symbol" data-insert=" ≥ ">≥</button>
-</div></div>
-
-<div class="group"><strong>Additional operations, ratios and approximation</strong><div class="toolbar">
-<button class="symbol" data-insert=" % ">%</button><button class="symbol" data-insert=" ‰ ">‰</button><button class="symbol" data-insert=" ! ">!</button><button class="symbol" data-insert=" ≈ ">≈</button><button class="symbol" data-insert=" ≃ ">≃</button><button class="symbol" data-insert=" ≡ ">≡</button><button class="symbol" data-insert=" ∝ ">∝</button><button class="symbol" data-insert=" ∓ ">∓</button><button class="symbol" data-insert=" · ">·</button><button class="symbol" data-insert=" ⋅ ">⋅</button><button class="symbol" data-insert=" ∠ ">∠</button><button class="symbol" data-insert=" ° ">°</button>
-</div></div>
-<div class="group"><strong>Geometry and measurement</strong><div class="toolbar">
-<button class="symbol" data-insert=" △ ">△</button><button class="symbol" data-insert=" □ ">□</button><button class="symbol" data-insert=" ◇ ">◇</button><button class="symbol" data-insert=" ⊥ ">⊥</button><button class="symbol" data-insert=" ∥ ">∥</button><button class="symbol" data-insert=" ⟂ ">⟂</button><button class="symbol" data-insert=" ∡ ">∡</button><button class="symbol" data-insert=" ⌒ ">⌒</button><button class="symbol" data-insert=" π ">π</button>
-</div></div>
-<div class="group"><strong>Sets and logic</strong><div class="toolbar">
-<button class="symbol" data-insert=" ∈ ">∈</button><button class="symbol" data-insert=" ∉ ">∉</button><button class="symbol" data-insert=" ⊂ ">⊂</button><button class="symbol" data-insert=" ⊆ ">⊆</button><button class="symbol" data-insert=" ⊃ ">⊃</button><button class="symbol" data-insert=" ⊇ ">⊇</button><button class="symbol" data-insert=" ∪ ">∪</button><button class="symbol" data-insert=" ∩ ">∩</button><button class="symbol" data-insert=" ∅ ">∅</button><button class="symbol" data-insert=" ∀ ">∀</button><button class="symbol" data-insert=" ∃ ">∃</button><button class="symbol" data-insert=" ∧ ">∧</button><button class="symbol" data-insert=" ∨ ">∨</button><button class="symbol" data-insert=" ¬ ">¬</button><button class="symbol" data-insert=" ⇒ ">⇒</button><button class="symbol" data-insert=" ⇔ ">⇔</button>
-</div></div>
-<div class="group"><strong>Calculus and sequences</strong><div class="toolbar">
-<button class="symbol" data-insert=" ∫ ">∫</button><button class="symbol" data-insert=" ∬ ">∬</button><button class="symbol" data-insert=" ∮ ">∮</button><button class="symbol" data-insert=" ∑ ">∑</button><button class="symbol" data-insert=" ∏ ">∏</button><button class="symbol" data-insert=" ∂ ">∂</button><button class="symbol" data-insert=" ∇ ">∇</button><button class="symbol" data-insert=" Δ ">Δ</button><button class="symbol" data-insert=" → ">→</button><button class="symbol" data-insert=" ← ">←</button><button class="symbol" data-insert=" ↔ ">↔</button><button class="symbol" data-insert=" ⇒ ">⇒</button><button class="symbol" data-insert=" … ">…</button>
-</div></div>
-<div class="group"><strong>Functions and Greek letters</strong><div class="toolbar">
-<button class="symbol" data-insert=" sin ">sin</button><button class="symbol" data-insert=" cos ">cos</button><button class="symbol" data-insert=" tan ">tan</button><button class="symbol" data-insert=" log ">log</button><button class="symbol" data-insert=" ln ">ln</button><button class="symbol" data-insert=" lim ">lim</button><button class="symbol" data-insert=" α ">α</button><button class="symbol" data-insert=" β ">β</button><button class="symbol" data-insert=" γ ">γ</button><button class="symbol" data-insert=" θ ">θ</button><button class="symbol" data-insert=" λ ">λ</button><button class="symbol" data-insert=" μ ">μ</button><button class="symbol" data-insert=" σ ">σ</button><button class="symbol" data-insert=" ω ">ω</button><button class="symbol" data-insert=" φ ">φ</button><button class="symbol" data-insert=" Ω ">Ω</button>
-</div></div>
-<div class="group"><strong>Fractions, roots and powers</strong><div class="toolbar">
-<button data-template="fraction">Fraction</button><button data-template="sqrt">Square root</button><button data-template="cbrt">Cube root</button><button data-template="sup">Exponent</button><button data-template="sub">Subscript</button><button data-template="abs">Absolute value</button>
-</div></div>
-<div class="group"><strong>Other symbols</strong><div class="toolbar">
-<button class="symbol" data-insert=" ∫ ">∫</button><button class="symbol" data-insert=" ∑ ">∑</button><button class="symbol" data-insert=" ∞ ">∞</button><button class="symbol" data-insert=" π ">π</button><button class="symbol" data-insert=" θ ">θ</button><button class="symbol" data-insert=" → ">→</button><button class="symbol" data-insert=" ( ">(</button><button class="symbol" data-insert=" ) ">)</button>
-</div></div>
-</div>
-</section>
-
-<section class="panel">
-<h2>2. المعادلة</h2>
-<math-field id="editor" class="editor" dir="rtl" math-virtual-keyboard-policy="manual" smart-mode="off" placeholder="\\text{اكتب المعادلة هنا أو اختر الرموز من الأعلى...}" aria-label="مساحة كتابة المعادلة"></math-field>
-<div class="toolbar actions">
-<button id="clear">مسح المعادلة</button>
+<div id="editor" class="editor" contenteditable="true" role="textbox" aria-label="مساحة كتابة المعادلة"></div>
+<div class="actions">
+<button class="primary" id="copy">نسخ المعادلة</button>
 <button id="example">إدراج مثال</button>
-<button id="copy">نسخ المعادلة</button>
+<button id="clear">مسح المعادلة</button>
 </div>
-<p class="hint">اكتب وشاهد المعادلة في المكان نفسه. تُدرج الرموز والقوالب مباشرة عند موضع المؤشر، ويمكنك الكتابة أيضاً من لوحة المفاتيح.</p>
-<div id="status" class="status">ستظهر المعادلة هنا مباشرة، دون معاينة منفصلة أو مربع إضافي للصيغة المحفوظة.</div>
-<textarea id="saved" readonly aria-label="النص الجاهز للحفظ" hidden></textarea>
-<div id="preview" hidden></div>
-</section>
-
-<script src="./vendor/mathlive/mathlive.min.js"></script>
-<script>
-// Load MathLive fonts from the local repository copy (works on GitHub Pages).
-MathfieldElement.fontsDirectory = "./vendor/mathlive/fonts";
-</script>
+<div class="output-label" style="margin-top:20px">معاينة المعادلة</div>
+<div id="preview" class="output" aria-live="polite"></div>
+<div class="note">ملاحظة: جرّب زر «نسخ المعادلة» ثم الصق في Word. قد يختلف شكل اللصق بحسب التطبيق وإصداره.</div>
+</main>
 <script>
 const editor=document.getElementById('editor');
-const saved=document.getElementById('saved');
-const status=document.getElementById('status');
-
-function update(){
-  const latex=editor.getValue('latex')||'';
-  saved.value=latex;
-  status.textContent=latex
-    ? 'المعادلة منظمة بمحرك MathLive، ويمكنك متابعة الكتابة أو إدراج الرموز.'
-    : 'اكتب المعادلة أو اختر الرموز والقوالب من الأعلى.';
+const preview=document.getElementById('preview');
+function update(){preview.innerHTML=editor.innerHTML}
+function insertHTML(html){
+ editor.focus();
+ const sel=window.getSelection();
+ if(!sel.rangeCount){editor.insertAdjacentHTML('beforeend',html);update();return}
+ let range=sel.getRangeAt(0);
+ if(!editor.contains(range.commonAncestorContainer)){range.selectNodeContents(editor);range.collapse(false)}
+ range.deleteContents();
+ const box=document.createElement('div');box.innerHTML=html;
+ const frag=document.createDocumentFragment();let node,last;
+ while((node=box.firstChild)){last=frag.appendChild(node)}
+ range.insertNode(frag);
+ if(last){range.setStartAfter(last);range.collapse(true);sel.removeAllRanges();sel.addRange(range)}
+ update();
 }
+document.querySelectorAll('[data-insert]').forEach(b=>b.addEventListener('click',()=>insertHTML(b.dataset.insert)));
+document.getElementById('fraction').addEventListener('click',()=>insertHTML('<span class="frac"><span class="num" contenteditable="true">١</span><span class="den" contenteditable="true">٢</span></span>'));
+document.getElementById('root').addEventListener('click',()=>insertHTML('<span class="sqrt"><span class="root">√</span><span class="radicand" contenteditable="true">س</span></span>'));
+document.getElementById('power').addEventListener('click',()=>insertHTML('س<sup contenteditable="true">٢</sup>'));
+document.getElementById('example').addEventListener('click',()=>{editor.innerHTML='س + ص = <span class="frac"><span class="num" contenteditable="true">١</span><span class="den" contenteditable="true">٢</span></span>';update();editor.focus()});
+document.getElementById('clear').addEventListener('click',()=>{editor.innerHTML='';update();editor.focus()});
 editor.addEventListener('input',update);
-editor.addEventListener('change',update);
-
-document.querySelectorAll('[data-insert]').forEach(button=>{
-  button.addEventListener('mousedown',event=>event.preventDefault());
-  button.addEventListener('click',()=>{
-    editor.focus();
-    const raw=button.dataset.insert.trim();
-    const functions={sin:'\\sin',cos:'\\cos',tan:'\\tan',log:'\\log',ln:'\\ln',lim:'\\lim'};
-    editor.insert(functions[raw]||button.dataset.insert,{format:'auto',selectionMode:'after',focus:true});
-    update();
-  });
-});
-
-const templates={
-  fraction:'\\frac{\\placeholder{}}{\\placeholder{}}',
-  sqrt:'\\sqrt{\\placeholder{}}',
-  cbrt:'\\sqrt[3]{\\placeholder{}}',
-  sup:'{\\placeholder{}}^{\\placeholder{}}',
-  sub:'{\\placeholder{}}_{\\placeholder{}}',
-  abs:'\\left|\\placeholder{}\\right|'
-};
-document.querySelectorAll('[data-template]').forEach(button=>{
-  button.addEventListener('mousedown',event=>event.preventDefault());
-  button.addEventListener('click',()=>{
-    editor.focus();
-    editor.insert(templates[button.dataset.template],{
-      format:'latex',selectionMode:'placeholder',focus:true
-    });
-    update();
-  });
-});
-
-function setLanguage(language){
-  const arabic=language==='ar';
-  document.getElementById('arabicTools').hidden=!arabic;
-  document.getElementById('englishTools').hidden=arabic;
-  document.getElementById('arabicTab').setAttribute('aria-selected',String(arabic));
-  document.getElementById('englishTab').setAttribute('aria-selected',String(!arabic));
-  editor.setAttribute('dir',arabic?'rtl':'ltr');
-  editor.style.textAlign=arabic?'right':'left';
-}
-document.getElementById('arabicTab').addEventListener('mousedown',event=>event.preventDefault());
-document.getElementById('englishTab').addEventListener('mousedown',event=>event.preventDefault());
-document.getElementById('arabicTab').addEventListener('click',()=>setLanguage('ar'));
-document.getElementById('englishTab').addEventListener('click',()=>setLanguage('en'));
-
-document.getElementById('clear').addEventListener('click',()=>{
-  editor.setValue('');
-  update();
-  editor.focus();
-});
-document.getElementById('example').addEventListener('click',()=>{
-  editor.setValue('\\text{س}=\\frac{٣+٥}{٢}');
-  update();
-  editor.focus();
-});
-
 document.getElementById('copy').addEventListener('click',async()=>{
-  const latex=editor.getValue('latex')||'';
-  if(!latex){
-    status.textContent='لا توجد معادلة لنسخها بعد.';
-    return;
+ const html=editor.innerHTML;
+ const text=editor.innerText;
+ try{
+  if(navigator.clipboard && window.ClipboardItem){
+   const item=new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})});
+   await navigator.clipboard.write([item]);
+   alert('تم نسخ المعادلة. الصقها في Word للتحقق من التنسيق.');
+  }else{
+   const range=document.createRange();range.selectNodeContents(editor);
+   const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+   alert('النسخ المنسق غير مدعوم في هذا المتصفح. تم تحديد المعادلة؛ استخدم Ctrl+C.');
   }
-
-  // Word accepts Presentation MathML embedded in HTML. Normalize the
-  // MathLive output and ensure the required MathML namespace is present.
-  let mathml='';
-  try{
-    const source=editor.getValue('math-ml')||'';
-    const xml=new DOMParser().parseFromString(source,'application/xml');
-    const root=xml.documentElement;
-    if(root && root.localName==='math' && !xml.querySelector('parsererror')){
-      root.setAttribute('xmlns','http://www.w3.org/1998/Math/MathML');
-      root.setAttribute('display','inline');
-      // Word's MathML importer currently does not support the dir attribute.
-      root.removeAttribute('dir');
-      root.querySelectorAll('[dir]').forEach(node=>node.removeAttribute('dir'));
-      mathml=new XMLSerializer().serializeToString(root);
-    }
-  }catch(error){
-    mathml='';
-  }
-
-  // Word can recognize Presentation MathML when it is supplied as plain text.
-  // Prefer raw MathML here; use LaTeX only if MathLive did not provide valid MathML.
-  const plain=mathml||('$'+latex+'$');
-  try{
-    if(navigator.clipboard&&window.isSecureContext&&window.ClipboardItem&&mathml){
-      const rich='<!doctype html><html xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8"></head><body><!--StartFragment-->'+mathml+'<!--EndFragment--></body></html>';
-      await navigator.clipboard.write([
-        new ClipboardItem({
-          'text/plain':new Blob([plain],{type:'text/plain'}),
-          'text/html':new Blob([rich],{type:'text/html'})
-        })
-      ]);
-      status.textContent='تم نسخ المعادلة بصيغة MathML التي يستطيع Word استيرادها، مع نسخة HTML داعمة.';
-    }else{
-      const temp=document.createElement('textarea');
-      temp.value=plain;
-      temp.setAttribute('readonly','');
-      temp.style.position='fixed';
-      temp.style.opacity='0';
-      document.body.appendChild(temp);
-      temp.select();
-      const ok=document.execCommand('copy');
-      temp.remove();
-      if(!ok) throw new Error('Clipboard unavailable');
-      status.textContent=mathml?'تم نسخ MathML كنص؛ جرّب لصقه في Word.':'تم نسخ صيغة LaTeX الاحتياطية؛ تعذّر إنشاء MathML.';
-    }
-  }catch(error){
-    const temp=document.createElement('textarea');
-    temp.value=plain;
-    temp.setAttribute('readonly','');
-    temp.style.position='fixed';
-    temp.style.opacity='0';
-    document.body.appendChild(temp);
-    temp.select();
-    status.textContent='تعذر النسخ التلقائي. تم تحديد صيغة LaTeX؛ اضغط Ctrl+C.';
-  }
+ }catch(e){alert('تعذر النسخ التلقائي. حدّد المعادلة ثم استخدم Ctrl+C.')}
 });
 update();
 </script>

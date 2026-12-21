@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محرر الرياضيات العربية — إتقان</title>
+<style>
+:root{font-family:Tahoma,Arial,sans-serif;color:#000;background:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;padding:22px;max-width:1050px;margin-inline:auto}
+h1{font-size:25px;margin:0 0 8px}.intro{color:#000;line-height:1.8;margin:0 0 20px}
+.panel{background:white;border:1px solid #dfe5ee;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #1720330a}
+h2{font-size:18px;margin:0 0 14px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}button[aria-selected="true"]{background:#dbeafe;border-color:#2563eb;color:#000;font-weight:bold}
+button,select{font:inherit;color:#000;border:1px solid #cbd5e1;border-radius:9px;background:#fff;padding:9px 13px;cursor:pointer}
+button:hover{background:#eef4ff;border-color:#7da5e8}button:focus-visible,select:focus-visible{outline:3px solid #b8d1ff}
+.symbol{font-size:20px;min-width:46px}.group{padding:8px 0;border-top:1px solid #edf0f5}.group strong{display:block;font-size:13px;color:#000;margin-bottom:7px}
+.editor{min-height:95px;border:2px solid #b9c9e2;border-radius:12px;padding:16px;font-size:25px;line-height:1.8;background:#fff;color:#000;direction:rtl;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere}
+.editor:empty:before{content:attr(data-placeholder);color:#9aa5b5}
+.editor:focus{outline:3px solid #d9e7ff;border-color:#6997db}
+.math-frac{display:inline-flex;vertical-align:middle;flex-direction:column;align-items:stretch;text-align:center;margin:0 .16em;min-width:1.5em;line-height:1.15}
+.math-frac .num{border-bottom:1.5px solid #000;padding:0 .25em .08em;min-width:1.4em}
+.math-frac .den{padding:.08em .25em 0;min-width:1.4em}
+.math-slot{display:inline-block;min-width:1.1em;min-height:1.15em;border-bottom:1px dotted #777;outline:none;text-align:center}
+.math-root{display:inline-flex;flex-direction:row;direction:ltr;align-items:flex-start;vertical-align:middle;margin:0 .12em;gap:0;white-space:nowrap}
+.math-root .radical{display:inline-block;font-size:1.45em;line-height:1;align-self:flex-end}
+.math-root .radicand{display:inline-block;border-top:1.5px solid #000;padding:.03em .2em 0;min-width:1.1em;min-height:1.15em;text-align:center;white-space:normal}
+.math-sup{display:inline-flex;align-items:flex-start;vertical-align:baseline}
+.math-sup .base{display:inline-block}
+.math-sup .power{font-size:.68em;line-height:1;min-width:.8em;border-bottom:1px dotted #777}
+.math-sub{display:inline-flex;align-items:flex-end;vertical-align:baseline}
+.math-sub .base{display:inline-block}
+.math-sub .power{font-size:.68em;line-height:1;min-width:.8em;border-bottom:1px dotted #777}
+.math-abs{display:inline-flex;align-items:center;border-inline:2px solid #000;padding:0 .25em;min-width:1.3em}
+#preview{display:none}
+#saved{width:100%;min-height:75px;border:1px solid #d8e0eb;border-radius:9px;padding:12px;font:18px Tahoma,Arial;color:#000;background:#fff;direction:rtl}
+.status{padding:10px 12px;border-radius:9px;background:#eff6ff;color:#1e40af;font-size:14px;line-height:1.7}
+.hint{font-size:13px;color:#000;line-height:1.8}.actions{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){body{padding:12px}.panel{padding:13px}.editor{font-size:22px}}
+</style>
+</head>
+<body>
+<h1>محرر الرياضيات العربية</h1>
+<p class="intro">مكتبة رموز عربية للمعلم، بأسلوب قريب من إدراج المعادلات في Word. اختر الرمز ليظهر مباشرة في مساحة المعادلة؛ لا تحتاج إلى كتابة أو رؤية أي أوامر برمجية.</p>
+
+<section class="panel">
+<h2>1. أدوات إدراج الرموز</h2>
+<div class="toolbar" role="tablist" aria-label="لغة الرموز">
+<button id="arabicTab" aria-selected="true">عربي</button>
+<button id="englishTab" aria-selected="false">English</button>
+</div>
+<div id="arabicTools">
+<div class="group"><strong>الأرقام العربية — اضغط كل رقم على حدة</strong><div class="toolbar">
+<button class="symbol" data-insert="٠">٠</button><button class="symbol" data-insert="١">١</button><button class="symbol" data-insert="٢">٢</button><button class="symbol" data-insert="٣">٣</button><button class="symbol" data-insert="٤">٤</button><button class="symbol" data-insert="٥">٥</button><button class="symbol" data-insert="٦">٦</button><button class="symbol" data-insert="٧">٧</button><button class="symbol" data-insert="٨">٨</button><button class="symbol" data-insert="٩">٩</button>
+</div></div>
+<div class="group"><strong>المتغيرات العربية</strong><div class="toolbar">
+<button class="symbol" data-insert="س">س</button><button class="symbol" data-insert="ص">ص</button><button class="symbol" data-insert="ع">ع</button><button class="symbol" data-insert="ل">ل</button><button class="symbol" data-insert="م">م</button><button class="symbol" data-insert="ن">ن</button>
+</div></div>
+<div class="group"><strong>العمليات والعلاقات</strong><div class="toolbar">
+<button class="symbol" data-insert=" + ">+</button><button class="symbol" data-insert=" − ">−</button><button class="symbol" data-insert=" × ">×</button><button class="symbol" data-insert=" ÷ ">÷</button><button class="symbol" data-insert=" = ">=</button><button class="symbol" data-insert=" ≠ ">≠</button><button class="symbol" data-insert=" &lt; ">&lt;</button><button class="symbol" data-insert=" &gt; ">&gt;</button><button class="symbol" data-insert=" ≤ ">≤</button><button class="symbol" data-insert=" ≥ ">≥</button><button class="symbol" data-insert=" ± ">±</button>
+</div></div>
+<div class="group"><strong>الكسور والجذور والأسس</strong><div class="toolbar">
+<button data-template="fraction">كسر</button><button data-template="sqrt">جذر تربيعي</button><button data-template="cbrt">جذر تكعيبي</button><button data-template="sup">أس</button><button data-template="sub">مؤشر سفلي</button><button data-template="abs">قيمة مطلقة</button>
+</div></div>
+<div class="group"><strong>رموز أخرى</strong><div class="toolbar">
+<button class="symbol" data-insert=" ∫ ">∫</button><button class="symbol" data-insert=" ∑ ">∑</button><button class="symbol" data-insert=" ∞ ">∞</button><button class="symbol" data-insert=" π ">π</button><button class="symbol" data-insert=" θ ">θ</button><button class="symbol" data-insert=" → ">→</button><button class="symbol" data-insert=" ( ">(</button><button class="symbol" data-insert=" ) ">)</button>
+</div></div>
+</div>
+<div id="englishTools" hidden>
+<div class="group"><strong>English digits — press each digit separately</strong><div class="toolbar">
+<button class="symbol" data-insert="0">0</button><button class="symbol" data-insert="1">1</button><button class="symbol" data-insert="2">2</button><button class="symbol" data-insert="3">3</button><button class="symbol" data-insert="4">4</button><button class="symbol" data-insert="5">5</button><button class="symbol" data-insert="6">6</button><button class="symbol" data-insert="7">7</button><button class="symbol" data-insert="8">8</button><button class="symbol" data-insert="9">9</button>
+</div></div>
+<div class="group"><strong>Variables</strong><div class="toolbar">
+<button class="symbol" data-insert="x">x</button><button class="symbol" data-insert="y">y</button><button class="symbol" data-insert="z">z</button><button class="symbol" data-insert="a">a</button><button class="symbol" data-insert="b">b</button><button class="symbol" data-insert="n">n</button>
+</div></div>
+<div class="group"><strong>Operations and relations</strong><div class="toolbar">
+<button class="symbol" data-insert=" + ">+</button><button class="symbol" data-insert=" − ">−</button><button class="symbol" data-insert=" × ">×</button><button class="symbol" data-insert=" ÷ ">÷</button><button class="symbol" data-insert=" = ">=</button><button class="symbol" data-insert=" ≠ ">≠</button><button class="symbol" data-insert=" &lt; ">&lt;</button><button class="symbol" data-insert=" &gt; ">&gt;</button><button class="symbol" data-insert=" ≤ ">≤</button><button class="symbol" data-insert=" ≥ ">≥</button>
+</div></div>
+<div class="group"><strong>Fractions, roots and powers</strong><div class="toolbar">
+<button data-template="fraction">Fraction</button><button data-template="sqrt">Square root</button><button data-template="cbrt">Cube root</button><button data-template="sup">Exponent</button><button data-template="sub">Subscript</button><button data-template="abs">Absolute value</button>
+</div></div>
+<div class="group"><strong>Other symbols</strong><div class="toolbar">
+<button class="symbol" data-insert=" ∫ ">∫</button><button class="symbol" data-insert=" ∑ ">∑</button><button class="symbol" data-insert=" ∞ ">∞</button><button class="symbol" data-insert=" π ">π</button><button class="symbol" data-insert=" θ ">θ</button><button class="symbol" data-insert=" → ">→</button><button class="symbol" data-insert=" ( ">(</button><button class="symbol" data-insert=" ) ">)</button>
+</div></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>2. المعادلة</h2>
+<div id="editor" class="editor" dir="rtl" contenteditable="true" role="textbox" aria-label="مساحة كتابة المعادلة" data-placeholder="اكتب المعادلة هنا أو اختر الرموز من الأعلى..."></div>
+<div class="toolbar actions">
+<button id="clear">مسح المعادلة</button>
+<button id="example">إدراج مثال</button>
+<button id="copy">نسخ المعادلة</button>
+</div>
+<p class="hint">اكتب وشاهد المعادلة في المكان نفسه. تُدرج الرموز والقوالب مباشرة عند موضع المؤشر، ويمكنك الكتابة أيضاً من لوحة المفاتيح.</p>
+<div id="status" class="status">ستظهر المعادلة هنا مباشرة، دون معاينة منفصلة أو مربع إضافي للصيغة المحفوظة.</div>
+<textarea id="saved" readonly aria-label="النص الجاهز للحفظ" hidden></textarea>
+<div id="preview" hidden></div>
+</section>
+
+<script>
+const editor=document.getElementById('editor'),preview=document.getElementById('preview'),saved=document.getElementById('saved'),status=document.getElementById('status');
+let savedRange=null;
+function rememberSelection(){
+ const sel=window.getSelection();
+ if(sel&&sel.rangeCount&&editor.contains(sel.anchorNode)) savedRange=sel.getRangeAt(0).cloneRange();
+}
+editor.addEventListener('keyup',rememberSelection);
+editor.addEventListener('mouseup',rememberSelection);
+editor.addEventListener('input',()=>{rememberSelection();update();});
+function plainNode(node){
+ if(node.nodeType===Node.TEXT_NODE)return node.nodeValue;
+ if(node.nodeType!==Node.ELEMENT_NODE)return '';
+ const el=node;
+ if(el.classList.contains('math-frac'))return '('+plainNode(el.querySelector('.num'))+')/('+plainNode(el.querySelector('.den'))+')';
+ if(el.classList.contains('math-root'))return (el.dataset.kind==='cube'?'∛':'√')+'('+plainNode(el.querySelector('.radicand'))+')';
+ if(el.classList.contains('math-sup'))return plainNode(el.querySelector('.base'))+'^('+plainNode(el.querySelector('.power'))+')';
+ if(el.classList.contains('math-sub'))return plainNode(el.querySelector('.base'))+'_('+plainNode(el.querySelector('.power'))+')';
+ if(el.classList.contains('math-abs'))return '|'+plainNode(el)+ '|';
+ return Array.from(el.childNodes).map(plainNode).join('');
+}
+function update(){
+ const t=Array.from(editor.childNodes).map(plainNode).join('').replace(/\u00a0/g,' ');
+ preview.textContent=t||'ستظهر المعادلة هنا أثناء الكتابة.';
+ saved.value=t;
+}
+function getInsertionRange(){
+ editor.focus();
+ const sel=window.getSelection();
+ if(savedRange){const r=savedRange.cloneRange();if(editor.contains(r.startContainer))return r;}
+ if(sel&&sel.rangeCount&&editor.contains(sel.anchorNode))return sel.getRangeAt(0);
+ const r=document.createRange();r.selectNodeContents(editor);r.collapse(false);return r;
+}
+function insertNode(node,focusTarget){
+ const range=getInsertionRange();
+ range.deleteContents();range.insertNode(node);
+ const sel=window.getSelection();
+ if(focusTarget){
+   const r=document.createRange();r.selectNodeContents(focusTarget);r.collapse(false);
+   sel.removeAllRanges();sel.addRange(r);savedRange=r.cloneRange();focusTarget.focus?.();
+ }else{
+   range.setStartAfter(node);range.collapse(true);sel.removeAllRanges();sel.addRange(range);savedRange=range.cloneRange();
+ }
+ update();
+}
+function makeSlot(cls='math-slot'){
+ const s=document.createElement('span');s.className=cls;s.contentEditable='true';s.textContent='□';return s;
+}
+function makeTemplate(type){
+ let node,focus;
+ if(type==='fraction'){
+   node=document.createElement('span');node.className='math-frac';node.contentEditable='false';
+   const n=makeSlot('num'),d=makeSlot('den');node.append(n,d);focus=n;
+ }else if(type==='sqrt'||type==='cbrt'){
+   node=document.createElement('span');node.className='math-root';node.dataset.kind=type==='cbrt'?'cube':'square';node.contentEditable='false';
+   const sign=document.createElement('span');sign.className='radical';sign.textContent=type==='cbrt'?'∛':'√';
+   const rad=makeSlot('radicand');node.append(sign,rad);focus=rad;
+ }else if(type==='sup'||type==='sub'){
+   node=document.createElement('span');node.className=type==='sup'?'math-sup':'math-sub';node.contentEditable='false';
+   const base=makeSlot('base'),power=makeSlot('power');node.append(base,power);focus=base;
+ }else{
+   node=document.createElement('span');node.className='math-abs';node.contentEditable='false';const slot=makeSlot();node.append(slot);focus=slot;
+ }
+ insertNode(node,focus);
+}
+document.querySelectorAll('[data-insert]').forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
+document.querySelectorAll('[data-insert]').forEach(b=>b.addEventListener('click',()=>insertText(b.dataset.insert)));
+function insertText(text){
+ const range=getInsertionRange(),node=document.createTextNode(text);range.deleteContents();range.insertNode(node);
+ range.setStartAfter(node);range.collapse(true);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);savedRange=range.cloneRange();update();
+}
+document.querySelectorAll('[data-template]').forEach(b=>{
+ b.addEventListener('mousedown',e=>e.preventDefault());
+ b.addEventListener('click',()=>makeTemplate(b.dataset.template));
+});
+document.getElementById('arabicTab').addEventListener('mousedown',e=>e.preventDefault());
+document.getElementById('englishTab').addEventListener('mousedown',e=>e.preventDefault());
+function setLanguage(lang){
+ const ar=lang==='ar';
+ document.getElementById('arabicTools').hidden=!ar;
+ document.getElementById('englishTools').hidden=ar;
+ document.getElementById('arabicTab').setAttribute('aria-selected',String(ar));
+ document.getElementById('englishTab').setAttribute('aria-selected',String(!ar));
+ editor.dir=ar?'rtl':'ltr';editor.style.textAlign=ar?'right':'left';
+}
+document.getElementById('arabicTab').addEventListener('click',()=>setLanguage('ar'));
+document.getElementById('englishTab').addEventListener('click',()=>setLanguage('en'));
+document.getElementById('clear').addEventListener('click',()=>{editor.innerHTML='';savedRange=null;update();editor.focus();});
+document.getElementById('example').addEventListener('click',()=>{editor.textContent='س = (٣ + ٥) ÷ ٢';update();});
+document.getElementById('copy').addEventListener('click',async()=>{
+ const text=saved.value||'';
+ if(!text){status.textContent='لا توجد معادلة لنسخها بعد.';return;}
+ try{
+   if(navigator.clipboard&&window.isSecureContext&&window.ClipboardItem){
+     const clone=editor.cloneNode(true);
+     clone.querySelectorAll('.math-frac').forEach(el=>{el.style.cssText='display:inline-flex;vertical-align:middle;flex-direction:column;align-items:stretch;text-align:center;margin:0 .16em;line-height:1.15';});
+     clone.querySelectorAll('.num').forEach(el=>{el.style.cssText='border-bottom:1.5px solid #000;padding:0 .25em .08em;min-width:1.4em;text-align:center';});
+     clone.querySelectorAll('.den').forEach(el=>{el.style.cssText='padding:.08em .25em 0;min-width:1.4em;text-align:center';});
+     clone.querySelectorAll('.math-root').forEach(el=>{el.style.cssText='display:inline-flex;flex-direction:row;direction:ltr;align-items:stretch;vertical-align:middle;margin:0 .12em;gap:0';});
+     clone.querySelectorAll('.radical').forEach(el=>{el.style.cssText='font-size:1.45em;line-height:1';});
+     clone.querySelectorAll('.radicand').forEach(el=>{el.style.cssText='border-top:1.5px solid #000;padding:.03em .2em 0;min-width:1.1em';});
+     clone.querySelectorAll('.math-sup,.math-sub').forEach(el=>{el.style.cssText='display:inline-flex;vertical-align:baseline';});
+     clone.querySelectorAll('.power').forEach(el=>{el.style.cssText='font-size:.68em;line-height:1;min-width:.8em';});
+     function toMathML(node){
+       if(node.nodeType===Node.TEXT_NODE){
+         const v=node.nodeValue;
+         return v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+       }
+       if(node.nodeType!==Node.ELEMENT_NODE)return '';
+       const el=node;
+       if(el.classList.contains('math-frac'))
+         return '<mfrac><mrow>'+toMathML(el.querySelector('.num'))+'</mrow><mrow>'+toMathML(el.querySelector('.den'))+'</mrow></mfrac>';
+       if(el.classList.contains('math-root'))
+         return el.dataset.kind==='cube'
+           ? '<mroot><mrow>'+toMathML(el.querySelector('.radicand'))+'</mrow><mn>3</mn></mroot>'
+           : '<msqrt><mrow>'+toMathML(el.querySelector('.radicand'))+'</mrow></msqrt>';
+       if(el.classList.contains('math-sup'))
+         return '<msup><mrow>'+toMathML(el.querySelector('.base'))+'</mrow><mrow>'+toMathML(el.querySelector('.power'))+'</mrow></msup>';
+       if(el.classList.contains('math-sub'))
+         return '<msub><mrow>'+toMathML(el.querySelector('.base'))+'</mrow><mrow>'+toMathML(el.querySelector('.power'))+'</mrow></msub>';
+       if(el.classList.contains('math-abs'))
+         return '<mfenced open="|" close="|">'+Array.from(el.childNodes).map(toMathML).join('')+'</mfenced>';
+       return Array.from(el.childNodes).map(toMathML).join('');
+     }
+     const mathml='<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" dir="'+editor.dir+'"><mrow>'+Array.from(clone.childNodes).map(toMathML).join('')+'</mrow></math>';
+     const rich='<!doctype html><html><body><!--StartFragment-->'+mathml+'<!--EndFragment--></body></html>';
+     await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([text],{type:'text/plain'}),'text/html':new Blob([rich],{type:'text/html'})})]);
+   }else{
+     const temp=document.createElement('textarea');temp.value=text;temp.setAttribute('readonly','');
+     temp.style.position='fixed';temp.style.opacity='0';document.body.appendChild(temp);temp.select();
+     const ok=document.execCommand('copy');temp.remove();if(!ok)throw new Error('copy failed');
+   }
+   status.textContent='تم نسخ المعادلة بصيغة MathML المنسقة، مع نص بديل للتوافق.';
+ }catch(e){
+   saved.focus();saved.select();status.textContent='تعذر النسخ التلقائي. تم تحديد نص المعادلة في مربع الصيغة؛ استخدم Ctrl+C.';
+ }
+});
+update();
+</script>
+</body>
+</html>
