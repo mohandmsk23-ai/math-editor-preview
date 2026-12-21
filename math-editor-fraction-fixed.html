@@ -236,8 +236,10 @@ document.getElementById('copy').addEventListener('click',async()=>{
     if(root && root.localName==='math' && !xml.querySelector('parsererror')){
       root.setAttribute('xmlns','http://www.w3.org/1998/Math/MathML');
       root.setAttribute('display','inline');
-      // Word's MathML importer currently does not support the dir attribute.
-      root.removeAttribute('dir');
+      // Preserve the formula's overall direction. In RTL MathML, radicals
+      // are placed on the right and their overbar extends to the left.
+      // Remove only nested direction overrides; keep dir on the <math> root.
+      root.setAttribute('dir', editor.getAttribute('dir') === 'rtl' ? 'rtl' : 'ltr');
       root.querySelectorAll('[dir]').forEach(node=>node.removeAttribute('dir'));
       mathml=new XMLSerializer().serializeToString(root);
     }
